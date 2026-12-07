@@ -1,0 +1,24 @@
+{
+  "name": "personalization-lab",
+  "version": "0.1.0",
+  "description": "Zero-dependency experimentation and personalization toolkit: deterministic bucketing, audience targeting, exposure tracking and test statistics, with a live storefront demo.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/serve.js"
+  },
+  "keywords": [
+    "a/b testing",
+    "experimentation",
+    "personalization",
+    "feature flags",
+    "ga4"
+  ],
+  "author": "John Speck",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
