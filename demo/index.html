@@ -51,10 +51,10 @@
     <header class="site-header">
       <a class="logo" href="./"><span class="plaque">Juniper Row</span><small>Furniture and hi-fi since 1973</small></a>
       <nav aria-label="Departments">
-        <a class="dial" href="#" style="--c: #c8281a"><i aria-hidden="true"></i><span>Seating</span></a>
-        <a class="dial" href="#" style="--c: #e0661a"><i aria-hidden="true"></i><span>Lighting</span></a>
-        <a class="dial" href="#" style="--c: #e0a526"><i aria-hidden="true"></i><span>Tables</span></a>
-        <a class="dial" href="#" style="--c: #6f8a1f"><i aria-hidden="true"></i><span>Hi-Fi</span></a>
+        <a class="dial" href="#seating" data-cat="seating" style="--c: #c8281a"><i aria-hidden="true"></i><span>Seating</span></a>
+        <a class="dial" href="#lighting" data-cat="lighting" style="--c: #e0661a"><i aria-hidden="true"></i><span>Lighting</span></a>
+        <a class="dial" href="#tables" data-cat="tables" style="--c: #e0a526"><i aria-hidden="true"></i><span>Tables</span></a>
+        <a class="dial" href="#hifi" data-cat="hifi" style="--c: #6f8a1f"><i aria-hidden="true"></i><span>Hi-Fi</span></a>
       </nav>
       <span class="cart" aria-live="polite"><span class="cart-label">Cart</span><span class="readout" id="cart-count">0</span></span>
     </header>
@@ -66,7 +66,8 @@
       <!-- Reserved slot for the inline signup variant; collapses to nothing for other visitors. -->
       <section class="inline-offer-slot" data-pl-slot="signup-offer"></section>
 
-      <h2 class="section-title">Bestsellers</h2>
+      <section id="shelf" class="shelf" hidden aria-label="Recently viewed"><h2 class="section-title">Pick up where you left off</h2><ul class="grid mini" id="recent"></ul></section>
+      <h2 class="section-title" id="products-title">Bestsellers</h2>
       <ul class="grid" id="products"></ul>
     </main>
 

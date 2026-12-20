@@ -47,6 +47,9 @@ renderSignup(decision('signup-offer'));
 renderProducts();
 document.documentElement.classList.remove('pl-pending');
 
+document.getElementById('cart-count').textContent = Number(storage.getItem('pl_cart') ?? 0);
+renderNav();
+renderShelf();
 renderLab();
 
 // ---------------------------------------------------------------------------
@@ -143,12 +146,47 @@ function renderProducts() {
     if (e.target.matches('.add')) {
       const count = document.getElementById('cart-count');
       count.textContent = Number(count.textContent) + 1;
+      storage.setItem('pl_cart', count.textContent);
       trackConversion(dataLayer, 'add_to_cart', { item_id: product.id, value: product.price, currency: 'USD' });
     } else {
       dataLayer.push({ event: 'view_item', item_id: product.id });
     }
+    renderShelf();
     renderEvents();
   });
+}
+
+// Department dials filter the grid; tap the lit one again to see everything.
+function renderNav() {
+  const dials = [...document.querySelectorAll('.dial[data-cat]')];
+  const apply = (cat) => {
+    dials.forEach((d) => d.classList.toggle('on', d.dataset.cat === cat));
+    document.querySelectorAll('#products .card').forEach((card) => {
+      const p = PRODUCTS.find((x) => x.id === card.dataset.id);
+      card.hidden = Boolean(cat) && !p.cats.includes(cat);
+    });
+    document.getElementById('products-title').textContent = cat ? dials.find((d) => d.dataset.cat === cat).textContent : 'Bestsellers';
+  };
+  dials.forEach((d) =>
+    d.addEventListener('click', (e) => {
+      e.preventDefault();
+      const cat = d.classList.contains('on') ? null : d.dataset.cat;
+      apply(cat);
+      dataLayer.push({ event: 'select_content', content_type: 'department', item_id: cat ?? 'all' });
+      renderEvents();
+      document.getElementById('products-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }),
+  );
+}
+
+// Remembered between visits, for everyone: not an experiment, just personalization.
+function renderShelf() {
+  const seen = recentlyViewed().map((r) => PRODUCTS.find((p) => p.id === r.id)).filter(Boolean).slice(0, 3);
+  const shelf = document.getElementById('shelf');
+  shelf.hidden = seen.length === 0;
+  document.getElementById('recent').innerHTML = seen
+    .map((p) => `<li class="card" data-id="${p.id}"><div class="art" style="--tone:${p.tone}">${p.art}<span class="price">$${p.price.toLocaleString('en-US')}</span></div><h3>${p.name}</h3></li>`)
+    .join('');
 }
 
 // --- Lab panel -------------------------------------------------------------
@@ -158,6 +196,15 @@ function renderLab() {
     <dt>ID</dt><dd><code>${visitor.id.slice(0, 13)}…</code></dd>
     <dt>Visit</dt><dd>#${visitor.visitCount}</dd>
     <dt>Segment</dt><dd><span class="pill ${segment}">${segment}</span></dd>`;
+
+  const promo = decision('segment-promo');
+  const why =
+    promo.variant === 'control'
+      ? 'You are in the control group for the hero, so it stays generic. Preview “personalized” below to compare.'
+      : segment === 'new'
+        ? 'A reload is still the same visit. Use “Simulate return visit” to become a returning visitor.'
+        : 'You are a returning visitor in the personalized group, so the hero follows your last view.';
+  document.getElementById('visitor').insertAdjacentHTML('afterend', `<p class="hint why">${why}</p>`);
 
   document.querySelector('#assignments tbody').innerHTML = decisions
     .map((a) => `<tr><td>${a.key}</td><td><strong>${a.variant}</strong></td><td>${a.reason.replace('_', ' ')}</td></tr>`)
@@ -178,7 +225,7 @@ function renderLab() {
   };
   document.getElementById('reset').onclick = () => {
     resetVisitor(storage);
-    ['pl_assignments', 'pl_recent', 'pl_signed_up'].forEach((k) => storage.removeItem(k));
+    ['pl_assignments', 'pl_recent', 'pl_signed_up', 'pl_cart'].forEach((k) => storage.removeItem(k));
     location.href = './';
   };
 

@@ -13,6 +13,7 @@ const grille = (x) =>
 export const PRODUCTS = [
   {
     id: 'p1',
+    cats: ['seating'],
     name: 'Lunar Pod Chair',
     price: 1240,
     tone: '#6f7d2a',
@@ -30,6 +31,7 @@ export const PRODUCTS = [
   },
   {
     id: 'p2',
+    cats: ['seating'],
     name: 'Peacock Cane Chair',
     price: 890,
     tone: '#c9561e',
@@ -47,6 +49,7 @@ export const PRODUCTS = [
   },
   {
     id: 'p3',
+    cats: ['hifi'],
     name: 'Hi-Fi Walnut Credenza',
     price: 1960,
     tone: '#d9a21b',
@@ -64,6 +67,7 @@ export const PRODUCTS = [
   },
   {
     id: 'p4',
+    cats: ['lighting'],
     name: 'Fungus Floor Lamp',
     price: 420,
     tone: '#6b3a1c',
@@ -80,6 +84,7 @@ export const PRODUCTS = [
   },
   {
     id: 'p5',
+    cats: ['seating'],
     name: 'Sunken Conversation Sofa',
     price: 3480,
     tone: '#2d7f78',
@@ -97,6 +102,7 @@ export const PRODUCTS = [
   },
   {
     id: 'p6',
+    cats: ['lighting', 'tables'],
     name: 'Lava Lamp Pedestal Table',
     price: 760,
     tone: '#5b2a4a',

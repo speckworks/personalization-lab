@@ -361,3 +361,13 @@ dialog label { display: grid; gap: 0.3rem; font-weight: 600; }
   .card, .dial i, .lab-toggle::before, button, .button { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* Department dials act as filters */
+.dial.on i { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--harvest), 0 0 18px var(--c), 0 6px 8px rgb(0 0 0 / 0.55); transform: translateY(2px); }
+.dial.on span { color: var(--harvest); }
+.card[hidden] { display: none; }
+.shelf[hidden] { display: none; }
+.grid.mini { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; }
+.grid.mini .card h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+.grid.mini .price { transform: scale(0.8) rotate(8deg); transform-origin: top right; }
+.lab .why { margin: 0.2rem 0 0.8rem; color: #5a3a14; font-style: italic; }
