@@ -12,19 +12,51 @@
       document.documentElement.classList.add('pl-pending');
       setTimeout(() => document.documentElement.classList.remove('pl-pending'), 800);
     </script>
+    <!-- Display and body faces; the page falls back to system fonts if these are blocked. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caprasimo@5.2.5/400.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.2.5/400.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5.2.5/600.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <!-- Shared paint: chrome and lacquer gradients used by the product drawings. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="chrome" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#6b7075" /><stop offset=".25" stop-color="#f6f8fa" /><stop offset=".5" stop-color="#aeb4ba" />
+          <stop offset=".64" stop-color="#ffffff" /><stop offset="1" stop-color="#5c6167" />
+        </linearGradient>
+        <linearGradient id="chromeV" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" /><stop offset=".5" stop-color="#9aa0a6" /><stop offset="1" stop-color="#e6e9ec" />
+        </linearGradient>
+        <radialGradient id="lacRed" cx=".35" cy=".3" r=".85">
+          <stop offset="0" stop-color="#ff7a62" /><stop offset=".55" stop-color="#c8281a" /><stop offset="1" stop-color="#6d0f08" />
+        </radialGradient>
+        <radialGradient id="lacOrange" cx=".35" cy=".3" r=".85">
+          <stop offset="0" stop-color="#ffbd6a" /><stop offset=".55" stop-color="#e0661a" /><stop offset="1" stop-color="#8a3208" />
+        </radialGradient>
+        <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffe9a0" stop-opacity=".85" /><stop offset="1" stop-color="#ffe9a0" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="walnutG" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#a06632" /><stop offset="1" stop-color="#6b3d1b" />
+        </linearGradient>
+      </defs>
+    </svg>
+
     <div class="notice">
       Demo storefront for <strong>personalization-lab</strong>. Fictional brand, fake products, no real data.
     </div>
 
     <header class="site-header">
-      <a class="logo" href="./">Juniper Row</a>
-      <nav>
-        <a href="#">Kitchen</a><a href="#">Table</a><a href="#">Home</a><a href="#">Outdoor</a>
+      <a class="logo" href="./"><span class="plaque">Juniper Row</span><small>Furniture and hi-fi since 1973</small></a>
+      <nav aria-label="Departments">
+        <a class="dial" href="#" style="--c: #c8281a"><i aria-hidden="true"></i><span>Seating</span></a>
+        <a class="dial" href="#" style="--c: #e0661a"><i aria-hidden="true"></i><span>Lighting</span></a>
+        <a class="dial" href="#" style="--c: #e0a526"><i aria-hidden="true"></i><span>Tables</span></a>
+        <a class="dial" href="#" style="--c: #6f8a1f"><i aria-hidden="true"></i><span>Hi-Fi</span></a>
       </nav>
-      <span class="cart" aria-live="polite">Cart (<span id="cart-count">0</span>)</span>
+      <span class="cart" aria-live="polite"><span class="cart-label">Cart</span><span class="readout" id="cart-count">0</span></span>
     </header>
 
     <main>
@@ -41,7 +73,7 @@
     <dialog id="signup-modal" aria-labelledby="modal-title">
       <form method="dialog" class="signup">
         <h3 id="modal-title">Get 15% off your first order</h3>
-        <p>Join the list for new arrivals and recipes.</p>
+        <p>Join the list for new arrivals and the occasional shag sale.</p>
         <label>Email <input type="email" name="email" required placeholder="you@example.com" /></label>
         <div class="row">
           <button value="cancel" formnovalidate class="ghost">No thanks</button>

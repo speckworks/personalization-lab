@@ -12,15 +12,7 @@ import {
   SESSION_TIMEOUT_MS,
 } from '../src/index.js';
 import { experiments } from './experiments.js';
-
-const PRODUCTS = [
-  { id: 'p1', name: 'Stoneware Pasta Bowl', price: 28, tone: '#c9b79c' },
-  { id: 'p2', name: 'Olivewood Board', price: 64, tone: '#8a6f4e' },
-  { id: 'p3', name: 'Linen Napkins, set of 4', price: 36, tone: '#b8c4bb' },
-  { id: 'p4', name: 'Enamel Dutch Oven', price: 189, tone: '#7c3b2e' },
-  { id: 'p5', name: 'Glass Storage Jars', price: 42, tone: '#a9c2c9' },
-  { id: 'p6', name: 'Herb Garden Planter', price: 54, tone: '#6f7f55' },
-];
+import { PRODUCTS } from './products.js';
 
 const storage = safeStorage();
 const dataLayer = (window.dataLayer = window.dataLayer || []);
@@ -67,21 +59,21 @@ function renderHero(variant) {
     copy = {
       eyebrow: 'Welcome back',
       title: recent ? `Still thinking about the ${recent.name}?` : 'Pick up where you left off',
-      body: 'Free shipping on orders over $75 this week, just for returning customers.',
+      body: 'Free delivery on orders over $750 this week, just for returning customers.',
       cta: recent ? 'View it again' : 'See what’s new',
     };
   } else if (variant === 'personalized') {
     copy = {
       eyebrow: 'New here?',
-      title: 'Cook, set the table, gather.',
+      title: 'Sink into the seventies.',
       body: 'Take 15% off your first order when you join the list.',
       cta: 'Shop bestsellers',
     };
   } else {
     copy = {
       eyebrow: 'Winter collection',
-      title: 'Made for long dinners',
-      body: 'Stoneware, linen and cast iron for the season.',
+      title: 'Made for long conversations',
+      body: 'Walnut, chrome and lacquer for the long winter.',
       cta: 'Shop the collection',
     };
   }
@@ -103,7 +95,7 @@ function renderSignup({ variant, reason }) {
   if (variant === 'inline') {
     slot.innerHTML = `
       <form class="signup inline">
-        <div><strong>Get 15% off your first order.</strong> New arrivals and recipes, twice a month.</div>
+        <div><strong>Get 15% off your first order.</strong> New arrivals and the occasional shag sale.</div>
         <input type="email" required placeholder="you@example.com" aria-label="Email" />
         <button class="primary">Sign up</button>
       </form>`;
@@ -137,9 +129,9 @@ function renderProducts() {
   list.innerHTML = PRODUCTS.map(
     (p) => `
       <li class="card" data-id="${p.id}">
-        <div class="swatch" style="background:${p.tone}" aria-hidden="true"></div>
+        <div class="art" style="--tone:${p.tone}">${p.art}<span class="price">$${p.price.toLocaleString('en-US')}</span></div>
         <h3>${p.name}</h3>
-        <p>$${p.price}</p>
+        <p class="blurb">${p.blurb}</p>
         <button class="add">Add to cart</button>
       </li>`,
   ).join('');
@@ -197,6 +189,12 @@ function renderLab() {
     document.getElementById('lab').classList.toggle('collapsed', open);
   };
 
+  // On small screens the panel starts closed so it doesn't cover the storefront.
+  if (window.innerWidth < 900) {
+    toggle.setAttribute('aria-expanded', 'false');
+    document.getElementById('lab').classList.add('collapsed');
+  }
+
   const calc = document.getElementById('calc');
   calc.addEventListener('input', renderCalc);
   renderCalc();
@@ -237,7 +235,8 @@ function recentlyViewed() {
 }
 
 function rememberViewed(product) {
-  const list = [product, ...recentlyViewed().filter((p) => p.id !== product.id)].slice(0, 5);
+  const slim = { id: product.id, name: product.name, price: product.price };
+  const list = [slim, ...recentlyViewed().filter((p) => p.id !== product.id)].slice(0, 5);
   storage.setItem('pl_recent', JSON.stringify(list));
 }
 
